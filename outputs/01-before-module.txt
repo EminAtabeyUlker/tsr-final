@@ -1,0 +1,40 @@
+Run at 2026-12-29 14:28:13 | alert module installed: no
+[32m✔ TC-01 FR-01 a valid request is saved with status NEW [90m(176.965458ms)[39m[39m
+[32m✔ TC-02 FR-01 a 9-character description is rejected, 10 characters are accepted [90m(17.519708ms)[39m[39m
+[32m✔ TC-03 FR-02 a coordinator cannot be assigned as technician [90m(19.948166ms)[39m[39m
+[32m✔ TC-04 FR-03 a quote of 0 is rejected, 0.01 is accepted [90m(17.006125ms)[39m[39m
+[32m✔ TC-05 FR-05 repair cannot start while the quote is pending [90m(19.150167ms)[39m[39m
+[32m✔ TC-06 FR-04 a declined quote closes the request and cannot be decided again [90m(20.187083ms)[39m[39m
+[32m✔ TC-07 FR-01 to FR-06 one request goes from NEW to DELIVERED [90m(21.928834ms)[39m[39m
+[32m✔ TC-08 FR-07 open requests of Ahmet Yilmaz are 7, 5, 3 and 2 [90m(16.322208ms)[39m[39m
+[32m✔ TC-09 FR-08 pending quotes are those of requests 3, 4 and 10 [90m(12.367958ms)[39m[39m
+[31m✖ TC-15 FR-03 a quote of 0.001 is rejected with a clear message [90m(13.634084ms)[39m[39m
+[34mℹ tests 10[39m
+[34mℹ suites 0[39m
+[34mℹ pass 9[39m
+[34mℹ fail 1[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 386.000708[39m
+
+[31m✖ failing tests:[39m
+
+test at tests/existing.test.js:97:1
+[31m✖ TC-15 FR-03 a quote of 0.001 is rejected with a clear message [90m(13.634084ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  [32mactual[39m [31mexpected[39m
+  
+  [39m'[39m[32mn[39m[32me[39m[32mw[39m[32m [39m[32mr[39m[31mQ[39m[31mu[39m[39mo[39m[32mw[39m[32m [39m[32mf[39m[32mo[39m[32mr[39m[32m [39m[32mr[39m[31mt[39m[39me[39m[32ml[39m[31m [39m[39ma[39m[32mt[39m[32mi[39m[31mm[39m[39mo[39m[31mu[39m[39mn[39m[31mt[39m[39m [39m[32m"[39m[32mq[39m[31mm[39m[39mu[39m[32mo[39m[31ms[39m[39mt[39m[31m [39m[31mb[39m[39me[39m[32m"[39m[39m [39m[32mv[39m[32mi[39m[32mo[39m[32ml[39m[31mg[39m[31mr[39m[31me[39m[39ma[39m[39mt[39m[39me[39m[32ms[39m[31mr[39m[39m [39m[32mc[39m[32mh[39m[32me[39m[32mc[39m[32mk[39m[32m [39m[32mc[39m[32mo[39m[32mn[39m[32ms[39m[39mt[39m[32mr[39m[31mh[39m[39ma[39m[32mi[39m[39mn[39m[32mt[39m[39m [39m[32m"[39m[32mq[39m[32mu[39m[32mo[39m[32mt[39m[31mz[39m[39me[39m[32m_[39m[32ma[39m[32mm[39m[31mr[39m[39mo[39m[32mu[39m[32mn[39m[32mt[39m[32m_[39m[32mc[39m[32mh[39m[32me[39m[32mc[39m[32mk[39m[32m"[39m[39m'[39m
+  
+      at TestContext.<anonymous> [90m(/Users/e.atabey/Desktop/tsr-final/[39mtests/existing.test.js:100:10[90m)[39m
+  [90m    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+  [90m    at async Test.run (node:internal/test_runner/test:1454:7)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)[39m {
+    generatedMessage: [33mtrue[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [32m'new row for relation "quote" violates check constraint "quote_amount_check"'[39m,
+    expected: [32m'Quote amount must be greater than zero'[39m,
+    operator: [32m'strictEqual'[39m,
+    diff: [32m'simple'[39m
+  }

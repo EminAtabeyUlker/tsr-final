@@ -1,0 +1,14 @@
+{
+  "name": "tsr-final",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Technical Service and Repair Tracking System, SE 342 final project",
+  "scripts": {
+    "setup": "node --env-file=.env scripts/setup.js",
+    "start": "node --env-file=.env src/server.js",
+    "test:before": "node --env-file=.env --test --test-concurrency=1 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=spec --test-reporter-destination=outputs/01-before-module.txt tests/existing.test.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.0"
+  }
+}

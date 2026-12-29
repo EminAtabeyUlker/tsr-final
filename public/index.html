@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Technical Service Tracking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Technical Service and Repair Tracking</h1></header>
+  <main>
+    <p id="message" role="status" hidden></p>
+
+    <section>
+      <h2>Open a service request</h2>
+      <form id="new-request" novalidate>
+        <label>Customer <select name="customerId" id="customer"></select></label>
+        <label>Device type <input name="deviceType"></label>
+        <label>Brand <input name="brand"></label>
+        <label>Model <input name="model"></label>
+        <label>Serial number <input name="serialNo"></label>
+        <label class="wide">Problem (at least 10 characters) <input name="problem"></label>
+        <button type="submit">Open request</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Service requests</h2>
+      <table>
+        <thead><tr><th>No</th><th>Customer</th><th>Device</th><th>Status</th><th>Technician</th><th>Quote (TL)</th><th>Next step</th></tr></thead>
+        <tbody id="requests"></tbody>
+      </table>
+    </section>
+
+    <div class="two">
+      <section>
+        <h2>Open requests of a technician</h2>
+        <label>Technician <select id="technician"></select></label>
+        <table>
+          <thead><tr><th>No</th><th>Customer</th><th>Device</th><th>Status</th><th>Opened</th></tr></thead>
+          <tbody id="open-requests"></tbody>
+        </table>
+      </section>
+      <section>
+        <h2>Quotes awaiting a decision</h2>
+        <table>
+          <thead><tr><th>No</th><th>Customer</th><th>Phone</th><th>Amount (TL)</th><th>Quoted</th></tr></thead>
+          <tbody id="pending-quotes"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

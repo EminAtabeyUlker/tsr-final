@@ -1,0 +1,7 @@
+# packages are installed with npm install
+node_modules/
+
+# local settings with the database password, never commit this file
+.env
+
+.DS_Store
