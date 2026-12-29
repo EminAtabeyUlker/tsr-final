@@ -3,6 +3,7 @@ const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 const service = require("./service");
+const { overdueQuotes } = require("./alerts");
 const { createPool } = require("./db");
 
 const FILES = {
@@ -39,6 +40,7 @@ async function handleApi(pool, request, url) {
   if (route === "GET /api/people") return service.listPeople(pool);
   if (route === "GET /api/requests") return service.listRequests(pool);
   if (route === "GET /api/quotes/pending") return service.pendingQuotes(pool);
+  if (route === "GET /api/alerts") return overdueQuotes(pool);
   if (route === "GET /api/requests/open") {
     return service.openRequestsOf(pool, url.searchParams.get("technicianId"));
   }

@@ -1,0 +1,19 @@
+Run at 2026-12-29 14:44:03 | alert module installed: yes
+[32m✔ TC-01 FR-01 a valid request is saved with status NEW [90m(169.627416ms)[39m[39m
+[32m✔ TC-02 FR-01 a 9-character description is rejected, 10 characters are accepted [90m(74.4835ms)[39m[39m
+[32m✔ TC-03 FR-02 a coordinator cannot be assigned as technician [90m(27.459458ms)[39m[39m
+[32m✔ TC-04 FR-03 a quote of 0 is rejected, 0.01 is accepted [90m(24.035667ms)[39m[39m
+[32m✔ TC-05 FR-05 repair cannot start while the quote is pending [90m(22.577666ms)[39m[39m
+[32m✔ TC-06 FR-04 a declined quote closes the request and cannot be decided again [90m(23.919375ms)[39m[39m
+[32m✔ TC-07 FR-01 to FR-06 one request goes from NEW to DELIVERED [90m(23.43425ms)[39m[39m
+[32m✔ TC-08 FR-07 open requests of Ahmet Yilmaz are 7, 5, 3 and 2 [90m(17.925458ms)[39m[39m
+[32m✔ TC-09 FR-08 pending quotes are those of requests 3, 4 and 10 [90m(14.248417ms)[39m[39m
+[32m✔ TC-15 FR-03 a quote of 0.001 is rejected with a clear message [90m(13.130083ms)[39m[39m
+[34mℹ tests 10[39m
+[34mℹ suites 0[39m
+[34mℹ pass 10[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 470.284541[39m

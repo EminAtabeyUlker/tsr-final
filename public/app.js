@@ -110,12 +110,23 @@ async function loadOpenRequests() {
   fillTable("open-requests", rows, ["request_id", "customer", "device", statusBadge, "created_at"]);
 }
 
+// FR-09 and FR-10: shows the alert only while at least one quote is overdue.
+async function loadAlerts() {
+  const alerts = await api("alerts");
+  $("alert").hidden = alerts.count === 0;
+  $("alert-title").textContent =
+    `Alert: ${alerts.count} quote(s) waiting ${alerts.afterDays} days or more for a customer decision`;
+  $("alert-list").replaceChildren(...alerts.quotes.map((quote) => el("li",
+    `Request ${quote.request_id}, ${quote.customer}, ${quote.phone}, ${quote.amount} TL, waiting ${quote.days_waiting} days`)));
+}
+
 async function refresh() {
   fillTable("requests", await api("requests"),
     ["request_id", "customer", "device", statusBadge, "technician", "amount", nextStep]);
   fillTable("pending-quotes", await api("quotes/pending"),
     ["request_id", "customer", "phone", "amount", "quoted_at"]);
   await loadOpenRequests();
+  await loadAlerts();
 }
 
 $("new-request").onsubmit = async (event) => {

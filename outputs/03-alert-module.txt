@@ -1,0 +1,14 @@
+Run at 2026-12-29 14:45:19 | alert module installed: yes
+[32m✔ TC-10 FR-09 a quote pending for exactly 3 days is in the alert [90m(91.219458ms)[39m[39m
+[32m✔ TC-11 FR-09 a quote pending for 2 days is not in the alert [90m(23.763584ms)[39m[39m
+[32m✔ TC-12 FR-10 the alert disappears after the customer accepts the quote [90m(18.714708ms)[39m[39m
+[32m✔ TC-13 FR-10 an old quote that was declined is not in the alert [90m(17.261417ms)[39m[39m
+[32m✔ TC-14 FR-10 a rejected action does not remove the alert [90m(15.998208ms)[39m[39m
+[34mℹ tests 5[39m
+[34mℹ suites 0[39m
+[34mℹ pass 5[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 217.895[39m

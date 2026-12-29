@@ -98,7 +98,8 @@ async function assignTechnician(pool, requestId, input) {
 // FR-03: prepare a quote
 async function createQuote(pool, requestId, input) {
   const diagnosis = requiredText(input.diagnosis, "Diagnosis");
-  const amount = Number(input.amount);
+  // Rounded to two decimals first, the same way the database stores it
+  const amount = Math.round(Number(input.amount) * 100) / 100;
   if (!Number.isFinite(amount) || amount <= 0) {
     throw new InputError("Quote amount must be greater than zero");
   }
